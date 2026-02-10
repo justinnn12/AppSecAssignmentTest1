@@ -1,0 +1,14 @@
+﻿@page
+@model AppSecAssignmentTest1.Pages.Dev.DevEmailsModel
+@{
+    ViewData["Title"] = "Dev Email Log";
+}
+
+<div class="container mt-4">
+    <h2>Dev Email Log (development only)</h2>
+    <pre style="white-space:pre-wrap; background:#f8f9fa; padding:1rem; border:1px solid #e1e1e1; max-height:60vh; overflow:auto;">
+@Model.LogContents
+    </pre>
+
+    <a class="btn btn-secondary" asp-page="/Login">Back to login</a>
+</div>

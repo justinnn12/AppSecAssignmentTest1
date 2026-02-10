@@ -1,0 +1,464 @@
+﻿@* 
+@page
+@inject IConfiguration Configuration
+@model AppSecAssignmentTest1.Pages.RegisterModel
+
+<div class="container mt-5">
+	<div class="row justify-content-center align-items-center">
+		<div class="col-sm-12 col-md-12 col-lg-4">
+			<h1 class="mb-3">Register</h1>
+
+			<form method="post" enctype="multipart/form-data">
+				<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.FirstName" class="form-label"></label>
+					<input asp-for="RModel.FirstName" class="form-control" />
+					<span asp-validation-for="RModel.FirstName" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.LastName" class="form-label"></label>
+					<input asp-for="RModel.LastName" class="form-control" />
+					<span asp-validation-for="RModel.LastName" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.Email" class="form-label"></label>
+					<input asp-for="RModel.Email" class="form-control" />
+					<span asp-validation-for="RModel.Email" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.Password" class="form-label"></label>
+					<input asp-for="RModel.Password" type="password" class="form-control" id="passwordInput" />
+					<span asp-validation-for="RModel.Password" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.ConfirmPassword" class="form-label"></label>
+					<input asp-for="RModel.ConfirmPassword" type="password" class="form-control" id="confirmPasswordInput" />
+					<span asp-validation-for="RModel.ConfirmPassword" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.CreditCardNo" class="form-label"></label>
+					<input asp-for="RModel.CreditCardNo" class="form-control" />
+					<span asp-validation-for="RModel.CreditCardNo" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.MobileNo" class="form-label"></label>
+					<input asp-for="RModel.MobileNo" class="form-control" />
+					<span asp-validation-for="RModel.MobileNo" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.BillingAddress" class="form-label"></label>
+					<input asp-for="RModel.BillingAddress" class="form-control" />
+					<span asp-validation-for="RModel.BillingAddress" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.ShippingAddress" class="form-label"></label>
+					<input asp-for="RModel.ShippingAddress" class="form-control" />
+					<span asp-validation-for="RModel.ShippingAddress" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="RModel.Photo" class="form-label"></label>
+					<input asp-for="RModel.Photo" type="file" class="form-control" accept=".jpg,.jpeg" />
+					<span asp-validation-for="RModel.Photo" class="text-danger"></span>
+				</div>
+
+				<input type="hidden" id="g-recaptcha-response" name="RecaptchaToken" />
+
+				<div class="mb-3">
+					<button type="submit" class="btn btn-primary">Register</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="https://www.google.com/recaptcha/api.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
+	<script>
+		grecaptcha.ready(function () {
+			grecaptcha.execute('@Configuration["GoogleReCaptcha:SiteKey"]', { action: 'register' }).then(function (token) {
+				var el = document.getElementById('g-recaptcha-response');
+				if (el) el.value = token;
+			});
+		});
+
+		function togglePassword(inputId, button) {
+			const input = document.getElementById(inputId);
+			if (input.type === "password") {
+				input.type = "text";
+				button.textContent = "Hide";
+			} else {
+				input.type = "password";
+				button.textContent = "Show";
+			}
+		}
+	</script>
+} *@
+
+@page
+@inject IConfiguration Configuration
+@model AppSecAssignmentTest1.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-sm-12 col-md-12 col-lg-6">
+            <h1 class="mb-3">Register - Bookworms Online</h1>
+            
+            <form method="post" enctype="multipart/form-data" id="registerForm" novalidate>
+                
+                <!-- Only show non-field-specific errors here (like reCAPTCHA failures) -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                
+                <!-- First Name -->
+                <div class="mb-3">
+                    <label asp-for="RModel.FirstName" class="form-label">First Name *</label>
+                    <input asp-for="RModel.FirstName" 
+                           class="form-control" 
+                           required
+                           maxlength="50"
+                           pattern="[A-Za-z\s]{1,50}"
+                           title="Only letters and spaces allowed" />
+                    <span asp-validation-for="RModel.FirstName" class="text-danger"></span>
+                </div>
+                
+                <!-- Last Name -->
+                <div class="mb-3">
+                    <label asp-for="RModel.LastName" class="form-label">Last Name *</label>
+                    <input asp-for="RModel.LastName" 
+                           class="form-control" 
+                           required
+                           maxlength="50"
+                           pattern="[A-Za-z\s]{1,50}"
+                           title="Only letters and spaces allowed" />
+                    <span asp-validation-for="RModel.LastName" class="text-danger"></span>
+                </div>
+                
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="RModel.Email" class="form-label">Email Address *</label>
+                    <input asp-for="RModel.Email"
+                           type="email"
+                           class="form-control"
+                           required
+                           maxlength="100"
+                           autocomplete="email" />
+                    <span asp-validation-for="RModel.Email" class="text-danger"></span>
+                </div>
+                
+                <!-- Password with Strength Indicator -->
+                <div class="mb-3">
+                    <label asp-for="RModel.Password" class="form-label">Password *</label>
+                    <input asp-for="RModel.Password" 
+                           type="password" 
+                           class="form-control" 
+                           id="passwordInput"
+                           required
+                           minlength="12"
+                           maxlength="100"
+                           autocomplete="new-password" />
+                    <span asp-validation-for="RModel.Password" class="text-danger"></span>
+                    <div id="passwordStrength" class="mt-2"></div>
+                    <small class="text-muted d-block mt-1">
+                        Min 12 characters with uppercase, lowercase, number, and special character
+                    </small>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="mb-3">
+                    <label asp-for="RModel.ConfirmPassword" class="form-label">Confirm Password *</label>
+                    <input asp-for="RModel.ConfirmPassword" 
+                           type="password" 
+                           class="form-control" 
+                           id="confirmPasswordInput"
+                           required
+                           minlength="12"
+                           maxlength="100"
+                           autocomplete="new-password" />
+                    <span asp-validation-for="RModel.ConfirmPassword" class="text-danger"></span>
+                    <div id="passwordMatch" class="mt-2"></div>
+                </div>
+                
+                <!-- Credit Card -->
+                <div class="mb-3">
+                    <label asp-for="RModel.CreditCardNo" class="form-label">Credit Card Number *</label>
+                    <input asp-for="RModel.CreditCardNo" 
+                           class="form-control" 
+                           required
+                           pattern="\d{13,19}"
+                           maxlength="19"
+                           title="Enter 13-19 digits" />
+                    <span asp-validation-for="RModel.CreditCardNo" class="text-danger"></span>
+                    <small class="text-muted">
+                        <i class="bi bi-shield-lock"></i> Will be encrypted in database
+                    </small>
+                </div>
+                
+                <!-- Mobile Number -->
+                <div class="mb-3">
+                    <label asp-for="RModel.MobileNo" class="form-label">Mobile Number *</label>
+                    <input asp-for="RModel.MobileNo" 
+                           class="form-control" 
+                           required
+                           pattern="[0-9]{8,15}"
+                           maxlength="15"
+                           title="Enter 8-15 digits" />
+                    <span asp-validation-for="RModel.MobileNo" class="text-danger"></span>
+                </div>
+                
+                <!-- Billing Address -->
+                <div class="mb-3">
+                    <label asp-for="RModel.BillingAddress" class="form-label">Billing Address *</label>
+                    <textarea asp-for="RModel.BillingAddress" 
+                              class="form-control" 
+                              rows="2"
+                              required
+                              maxlength="200"></textarea>
+                    <span asp-validation-for="RModel.BillingAddress" class="text-danger"></span>
+                </div>
+                
+                <!-- Shipping Address -->
+                <div class="mb-3">
+                    <label asp-for="RModel.ShippingAddress" class="form-label">Shipping Address *</label>
+                    <textarea asp-for="RModel.ShippingAddress" 
+                              class="form-control" 
+                              rows="2"
+                              required
+                              maxlength="200"></textarea>
+                    <span asp-validation-for="RModel.ShippingAddress" class="text-danger"></span>
+                    <small class="text-muted">Special characters allowed</small>
+                </div>
+                
+                <!-- Photo Upload -->
+                <div class="mb-3">
+                    <label asp-for="RModel.Photo" class="form-label">Profile Photo (JPG only, max 2MB) *</label>
+                    <input asp-for="RModel.Photo" 
+                           type="file" 
+                           class="form-control" 
+                           accept=".jpg,.jpeg"
+                           required
+                           id="photoInput" />
+                    <span asp-validation-for="RModel.Photo" class="text-danger"></span>
+                    <span id="photoError" class="text-danger"></span>
+                </div>
+                
+                <!-- Hidden reCAPTCHA token -->
+                <input type="hidden" id="g-recaptcha-response" name="RecaptchaToken" />
+                
+                <!-- Submit Button -->
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary w-100" id="submitButton">Register</button>
+                </div>
+                
+                <div class="text-center">
+                    <p>Already have an account? <a asp-page="/Login">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <!-- reCAPTCHA v3 -->
+    <script src="https://www.google.com/recaptcha/api.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
+    
+    <script>
+        // reCAPTCHA
+        grecaptcha.ready(function () {
+            grecaptcha.execute('@Configuration["GoogleReCaptcha:SiteKey"]', { action: 'register' }).then(function (token) {
+                var el = document.getElementById('g-recaptcha-response');
+                if (el) el.value = token;
+            });
+        });
+        
+        // CLIENT-SIDE VALIDATION
+        (function() {
+            'use strict';
+            
+            // Password strength checker
+            document.getElementById('passwordInput').addEventListener('input', function() {
+                const password = this.value;
+                const strengthDiv = document.getElementById('passwordStrength');
+                
+                let strength = 0;
+                let feedback = [];
+
+                if (password.length >= 12) strength++;
+                else feedback.push('12+ characters');
+
+                if (/[a-z]/.test(password)) strength++;
+                else feedback.push('lowercase letter');
+
+                if (/[A-Z]/.test(password)) strength++;
+                else feedback.push('uppercase letter');
+
+                if (/\d/.test(password)) strength++;
+                else feedback.push('number');
+
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                else feedback.push('special character');
+
+                // Check for dangerous patterns
+                if (/<script|javascript:|onerror|onload/i.test(password)) {
+                    strengthDiv.innerHTML = '<span class="badge bg-danger"> Invalid characters detected</span>';
+                    return;
+                }
+
+                if (strength === 5) {
+                    strengthDiv.innerHTML = '<span class="badge bg-success">✓ STRONG Password</span>';
+                } else if (strength >= 3) {
+                    strengthDiv.innerHTML = '<span class="badge bg-warning text-dark">MEDIUM - Missing: ' + feedback.join(', ') + '</span>';
+                } else {
+                    strengthDiv.innerHTML = '<span class="badge bg-danger">WEAK - Missing: ' + feedback.join(', ') + '</span>';
+                }
+            });
+
+            // Password match checker
+            document.getElementById('confirmPasswordInput').addEventListener('input', function() {
+                const password = document.getElementById('passwordInput').value;
+                const confirmPassword = this.value;
+                const matchDiv = document.getElementById('passwordMatch');
+
+                if (confirmPassword === '') {
+                    matchDiv.innerHTML = '';
+                } else if (password === confirmPassword) {
+                    matchDiv.innerHTML = '<span class="badge bg-success">Passwords match</span>';
+                } else {
+                    matchDiv.innerHTML = '<span class="badge bg-danger">Passwords do not match</span>';
+                }
+            });
+
+            // Photo validation
+            document.getElementById('photoInput').addEventListener('change', function() {
+                const file = this.files[0];
+                const errorSpan = document.getElementById('photoError');
+                const submitBtn = document.getElementById('submitButton');
+
+                if (file) {
+                    const fileName = file.name.toLowerCase();
+                    const validExtensions = ['.jpg', '.jpeg'];
+                    const fileExtension = fileName.substring(fileName.lastIndexOf('.'));
+
+                    // Check extension
+                    if (!validExtensions.includes(fileExtension)) {
+                        errorSpan.textContent = 'Only JPG files are allowed!';
+                        submitBtn.disabled = true;
+                        return;
+                    }
+
+                    // Check size (2MB)
+                    if (file.size > 2 * 1024 * 1024) {
+                        errorSpan.textContent = 'Photo must be 2 MB or smaller!';
+                        submitBtn.disabled = true;
+                        return;
+                    }
+
+                    errorSpan.textContent = '';
+                    submitBtn.disabled = false;
+                }
+            });
+
+            // Credit card - digits only
+            const ccInput = document.querySelector('input[name="RModel.CreditCardNo"]');
+            if (ccInput) {
+                ccInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+            }
+
+            // Mobile - digits only
+            const mobileInput = document.querySelector('input[name="RModel.MobileNo"]');
+            if (mobileInput) {
+                mobileInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/\D/g, '');
+                });
+            }
+
+            // Form submission validation
+            var form = document.getElementById('registerForm');
+            
+            form.addEventListener('submit', function(event) {
+                const password = document.getElementById('passwordInput').value;
+                const confirmPassword = document.getElementById('confirmPasswordInput').value;
+                
+                // Password match check
+                if (password !== confirmPassword) {
+                    event.preventDefault();
+                    alert('Passwords do not match!');
+                    return false;
+                }
+
+                // Password strength check
+                const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$/;
+                if (!regex.test(password)) {
+                    event.preventDefault();
+                    alert('Password does not meet complexity requirements!');
+                    return false;
+                }
+
+                // XSS check
+                const textInputs = form.querySelectorAll('input[type="text"], input[type="email"], textarea');
+                for (let input of textInputs) {
+                    if (/<script|javascript:|onerror|onload/i.test(input.value)) {
+                        event.preventDefault();
+                        alert('Invalid characters detected in ' + input.name);
+                        return false;
+                    }
+                }
+
+                // reCAPTCHA check
+                var recaptchaToken = document.getElementById('g-recaptcha-response');
+                if (!recaptchaToken || !recaptchaToken.value) {
+                    event.preventDefault();
+                    alert('reCAPTCHA verification is required. Please wait and try again.');
+                    return false;
+                }
+
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                
+                form.classList.add('was-validated');
+            }, false);
+
+            // Prevent multiple submissions
+            form.addEventListener('submit', function() {
+                var submitButton = document.getElementById('submitButton');
+                submitButton.disabled = true;
+                submitButton.textContent = 'Registering...';
+                
+                setTimeout(function() {
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Register';
+                }, 10000);
+            });
+            
+        })();
+
+        // Toggle password visibility function
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "Hide";
+            } else {
+                input.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+}

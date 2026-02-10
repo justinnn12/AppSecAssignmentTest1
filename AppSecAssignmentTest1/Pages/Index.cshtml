@@ -1,0 +1,106 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h1 class="display-4">Welcome to Bookworms Online</h1>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.DebugMessage))
+    @* {
+        <div class="alert alert-info">
+            <strong>Debug:</strong> @Model.DebugMessage
+        </div>
+    } *@
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3>Member Information</h3>
+                </div>
+                <div class="card-body">
+
+                    @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                    {
+                        <div class="text-center mb-4">
+                            <img src="@Model.PhotoPath" alt="Profile Photo" class="img-thumbnail" style="max-width: 150px;" />
+                        </div>
+                    }
+
+                    <table class="table table-bordered">
+                        <tr>
+                            <th style="width: 30%;">Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+                        <tr>
+                            <th>First Name</th>
+                            <td>@Model.FirstName</td>
+                        </tr>
+                        <tr>
+                            <th>Last Name</th>
+                            <td>@Model.LastName</td>
+                        </tr>
+                        <tr>
+                            <th>Mobile</th>
+                            <td>@Model.MobileNo</td>
+                        </tr>
+                        <tr>
+                            <th>Credit Card</th>
+                            <td>
+                                @if (!string.IsNullOrEmpty(Model.CreditCardNoMasked))
+                                {
+                                    <span id="maskedCard">@Model.CreditCardNoMasked</span>
+                                    <span id="fullCard" style="display: none;">@Model.CreditCardNo</span>
+                                    <button type="button" class="btn btn-sm btn-secondary" onclick="toggleCreditCard()">
+                                        <span id="toggleText">Show</span>
+                                    </button>
+                                    <br>
+
+                                   @* <small class="text-muted">Encrypted in database (AES-256)</small>*@
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Billing Address</th>
+                            <td>@Model.BillingAddress</td>
+                        </tr>
+                        <tr>
+                            <th>Shipping Address</th>
+                            <td>@Model.ShippingAddress</td>
+                        </tr>
+                    </table>
+
+                    <div class="text-center mt-3">
+                        <form method="post" asp-page="/Logout" asp-page-handler="Logout">
+                            <button type="submit" class="btn btn-danger">Logout</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleCreditCard() {
+            var masked = document.getElementById('maskedCard');
+            var full = document.getElementById('fullCard');
+            var text = document.getElementById('toggleText');
+
+            if (full.style.display === 'none') {
+                masked.style.display = 'none';
+                full.style.display = 'inline';
+                text.textContent = 'Hide';
+            } else {
+                masked.style.display = 'inline';
+                full.style.display = 'none';
+                text.textContent = 'Show';
+            }
+        }
+    </script>
+}

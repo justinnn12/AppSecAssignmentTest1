@@ -1,0 +1,65 @@
+﻿
+@page
+@inject IConfiguration Configuration
+@model AppSecAssignmentTest1.Pages.LoginModel
+@{
+}
+
+@if (Request.Query["message"] == "MultipleLoginDetected")
+{
+    <p class="text-danger">You were logged out because you logged in on another device.</p>
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-sm-12 col-md-12 col-lg-4">
+            <h1 class="mb-3">Login</h1>
+
+            <form method="post">
+                <!-- Display ModelState errors -->
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="LModel.Email">Email Address</label>
+                    <input type="email" asp-for="LModel.Email" class="form-control" />
+                    <span asp-validation-for="LModel.Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="LModel.Password">Password</label>
+                    <input type="password" asp-for="LModel.Password" class="form-control" />
+                    <span asp-validation-for="LModel.Password" class="text-danger"></span>
+                </div>
+
+                <!-- ADDED: Forgot password link -->
+                <div class="mb-2">
+                    <a asp-page="/Account/ForgotPassword">Forgot your password?</a>
+                </div>
+                <!-- END ADDED -->
+
+                <input type="hidden" id="g-recaptcha-response" name="RecaptchaToken" />
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" asp-for="LModel.RememberMe" class="form-check-input" />
+                    <label class="form-check-label" asp-for="LModel.RememberMe">Remember Me?</label>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://www.google.com/recaptcha/api.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
+    <script>
+        grecaptcha.ready(function () {
+            grecaptcha.execute('@Configuration["GoogleReCaptcha:SiteKey"]', { action: 'login' }).then(function (token) {
+                var el = document.getElementById('g-recaptcha-response');
+                if (el) el.value = token;
+            });
+        });
+    </script>
+}

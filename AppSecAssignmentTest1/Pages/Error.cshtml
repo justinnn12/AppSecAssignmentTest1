@@ -1,0 +1,22 @@
+﻿@page "{id?}"
+@model AppSecAssignmentTest1.Pages.ErrorModel
+@{
+    ViewData["Title"] = Model.Title ?? "Error";
+}
+
+<div class="container mt-5">
+    <h1 class="display-5">@Model.Title</h1>
+    <p class="lead">@Model.Message</p>
+
+    <div class="mb-3">
+        <strong>Status code:</strong> @Model.StatusCode
+    </div>
+
+    <div class="mb-3">
+        <strong>Request id:</strong> @Model.RequestId
+    </div>
+
+    <p>
+        <a class="btn btn-primary" asp-page="/Index">Return to Home</a>
+    </p>
+</div>
